@@ -1,16 +1,16 @@
-import { Routes, Route } from "react-router-dom";
-import Login from "./components/Login";
-import UpdatePassword from "./components/UpdatePassword";
-import CompanyForm from "./components/CompanyForm";
+import { createBrowserRouter } from "react-router-dom";
+import Login from "./suparAdmin/components/Login";
+import UpdatePassword from "./suparAdmin/components/UpdatePassword";
+import CompanyForm from "./suparAdmin/components/CompanyForm";
 
-function App() {
-  return (
-    <Routes>
-      <Route path="/login" element={<Login/>}/>
-      <Route path="/" element={<CompanyForm/>}/>
-      <Route path="/update-password" element={<UpdatePassword/>}/>
-    </Routes>
-  );
-}
-
-export default App;
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Login />,
+    children: [
+      { index: true, element: <Login /> },
+      { path: "update-password", element: <UpdatePassword /> },
+    ],
+  },
+  { path: "company", element: <CompanyForm /> }
+]);

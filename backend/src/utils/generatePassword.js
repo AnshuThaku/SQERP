@@ -1,11 +1,39 @@
+const crypto = require("crypto");
+
+function getRandomChar(str) {
+  return str[crypto.randomInt(0, str.length)];
+}
+
+function shuffle(str) {
+  return str
+    .split("")
+    .sort(() => crypto.randomInt(-1, 2))
+    .join("");
+}
+
 function generatePassword() {
-  const chars =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#";
+
+  const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const lower = "abcdefghijklmnopqrstuvwxyz";
+  const numbers = "0123456789";
+  const special = "@#";
+
+  const all = upper + lower + numbers + special;
+
   let password = "";
-  for (let i = 0; i < 8; i++) {
-    password += chars.charAt(Math.floor(Math.random() * chars.length));
+
+  // GUARANTEED one from each
+  password += getRandomChar(upper);
+  password += getRandomChar(lower);
+  password += getRandomChar(numbers);
+  password += getRandomChar(special);
+
+  // Remaining (4 = total 8)
+  for (let i = 0; i < 4; i++) {
+    password += getRandomChar(all);
   }
-  return password;
+
+  return shuffle(password);
 }
 
 module.exports = generatePassword;
