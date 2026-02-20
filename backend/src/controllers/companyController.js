@@ -79,7 +79,6 @@ const registerCompany = async (req, res) => {
 
 const loginCompany = async (req, res) => {
   try {
-    console.log("BODY:", req.body);
 
     const { email, password } = req.body;
 
@@ -87,14 +86,12 @@ const loginCompany = async (req, res) => {
       "contactPerson.personEmail": email
     });
 
-    console.log("COMPANY:", company);
 
     if (!company) {
       return res.status(400).json({ message: "Email not found" });
     }
 
-    console.log("DB PASSWORD:", company.password);
-    console.log("USER PASSWORD:", password);
+    
 
     if (!company.password) {
       return res.status(400).json({ message: "Password missing in DB" });
@@ -102,7 +99,6 @@ const loginCompany = async (req, res) => {
 
     const match = await bcrypt.compare(password, company.password);
 
-    console.log("MATCH:", match);
 
     if (!match) {
       return res.status(400).json({ message: "Wrong password" });
@@ -117,7 +113,7 @@ const loginCompany = async (req, res) => {
 
     res.json({
       firstLogin: false,
-      message: "Login successful"
+      message: "Login successful",
     });
 
   } catch (err) {
