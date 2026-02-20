@@ -1,16 +1,16 @@
-import { useState } from 'react'
-
-import './App.css'
-import CompanyForm from './CompanyForm'
+import { Routes, Route } from "react-router-dom";
+import Login from "./components/Login";
+import UpdatePassword from "./components/UpdatePassword";
+import CompanyForm from "./components/CompanyForm";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-     < CompanyForm/>
-    </>
-  )
+    <Routes>
+      <Route path="/login" element={<Login/>}/>
+      <Route path="/" element={<CompanyForm/>}/>
+      <Route path="/update-password" element={<UpdatePassword/>}/>
+    </Routes>
+  );
 }
 
-export default App
+export default App;

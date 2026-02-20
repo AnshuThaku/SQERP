@@ -1,11 +1,7 @@
 const mongoose = require("mongoose");
 
 const companySchema = new mongoose.Schema({
-
-  companyName: {
-    type: String,
-    required: true
-  },
+  companyName: String,
 
   address: {
     country: Object,
@@ -22,10 +18,17 @@ const companySchema = new mongoose.Schema({
   },
 
   companyEmail: String,
-
   companyMobile: String,
-
   planId: String,
+
+  password: {
+    type: String
+  },
+
+  firstLogin: {
+    type: Number,
+    default: 0   // 0 = first login required
+  },
 
   certificate: {
     fileName: String,

@@ -91,7 +91,7 @@ const CompanyForm = () => {
       sendData.append("certificate", formData.certificate);
     }
 
-    // ✅ FIX HERE
+    //  FIX HERE
     const res = await axios.post(
       "http://localhost:5000/api/company/register",
       sendData

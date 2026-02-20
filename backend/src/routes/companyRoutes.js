@@ -1,25 +1,18 @@
 const express = require("express");
-
 const router = express.Router();
 
 const upload = require("../config/multer");
 
-const {
-
-  registerCompany
-
-} = require("../controllers/companyController");
-
-
+const companyController = require("../controllers/companyController");
 
 router.post(
-
   "/register",
-
   upload.single("certificate"),
-
-  registerCompany
-
+  companyController.registerCompany
 );
+
+router.post("/login", companyController.loginCompany);
+
+router.post("/update-password", companyController.updatePassword);
 
 module.exports = router;
